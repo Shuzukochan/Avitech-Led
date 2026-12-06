@@ -31,9 +31,14 @@
 
 ## Tổng quan
 
-**Avitech LED V2.0** là một thanh PCB dạng dải hẹp gồm 2 LED SMD 2835 đặt ở hai đầu, mỗi LED có điện trở hạn dòng riêng. Nguồn cấp qua hai pad hàn **+ / −** ở giữa mạch, hai lỗ **M3** để bắt vít cố định.
+**Avitech LED V2.0** là thanh đèn LED nhỏ gọn dạng dải hẹp, gồm 2 LED SMD 2835 đặt ở hai đầu, phù hợp làm đèn chiếu sáng phụ hoặc đèn báo trong hộp, tủ, mô hình. Cấp nguồn qua hai pad hàn **+ / −** ở giữa thanh, hai lỗ **M3** để bắt vít cố định.
 
-Dự án được đóng gói **self-contained**: toàn bộ symbol, footprint và model 3D nằm trong thư mục `libs/` và được tham chiếu qua `${KIPRJMOD}`, nên clone về là mở được ngay, không bị thiếu thư viện.
+**Đặc điểm:**
+
+- 💡 2 LED SMD 2835 — dễ thay màu (trắng, vàng, đỏ, xanh…) theo nhu cầu.
+- 🔒 Mỗi LED có điện trở hạn dòng riêng, độ sáng hai đầu đều nhau.
+- 🔌 Chạy trực tiếp từ nguồn **5 V** (USB, sạc điện thoại, mạch vi điều khiển).
+- 📏 Kích thước chỉ **50 × 7.6 mm**, bắt vít M3 hai đầu.
 
 ## Thông số kỹ thuật
 
@@ -43,11 +48,9 @@ Dự án được đóng gói **self-contained**: toàn bộ symbol, footprint v
 | Số lớp / độ dày | 2 lớp, 1.6 mm |
 | LED | 2 × SMD 2835 (PLCC-2) |
 | Điện trở hạn dòng | 2 × 100 Ω, 0805 |
-| Đầu vào nguồn | 2 pad hàn 2.0 × 2.0 mm (TP1 `+`, TP2 `−`) |
+| Nguồn khuyến nghị | 5 V DC (~20 mA mỗi LED với LED trắng) |
+| Đầu vào nguồn | 2 pad hàn 2.0 × 2.0 mm (`+` / `−`) |
 | Lắp đặt | 2 lỗ M3 (Ø 3.2 mm) |
-| Đổ đồng | GND trên lớp Top |
-| Độ rộng track | 0.2 mm |
-| Kiểm tra thiết kế | DRC: 0 lỗi, 0 net chưa nối |
 
 ## Sơ đồ nguyên lý
 
@@ -65,20 +68,19 @@ TP1 (+) ──┬── R1 100Ω ──▶|── D1 ──┐
 
 ## Layout PCB
 
-| Mặt trên |
-|:---:|
-| <img src="docs/pcb-top.png" width="90%" alt="PCB top"> |
-| **Mặt dưới** |
-| <img src="docs/pcb-bottom.png" width="90%" alt="PCB bottom"> |
+<p align="center">
+  <b>Mặt trên</b><br>
+  <img src="docs/pcb-top.png" width="90%" alt="Mặt trên"><br><br>
+  <b>Mặt dưới</b><br>
+  <img src="docs/pcb-bottom.png" width="90%" alt="Mặt dưới">
+</p>
 
 ## Danh sách linh kiện (BOM)
 
-| Ký hiệu | SL | Giá trị | Footprint | Ghi chú |
+| Ký hiệu | SL | Linh kiện | Kiểu chân | Ghi chú |
 |---|:---:|---|---|---|
-| D1, D2 | 2 | LED 2835 | `LED_PLCC_2835` | Chọn màu theo nhu cầu |
-| R1, R2 | 2 | 100 Ω | `R_0805_2012Metric` | ≥ 1/8 W |
-| TP1, TP2 | 2 | Pad hàn | `TestPoint_Pad_2.0x2.0mm` | Đầu vào `+` / `−` |
-| — | 2 | Lỗ M3 | `MountingHole_3.2mm_M3` | Không cần linh kiện |
+| D1, D2 | 2 | LED SMD 2835 | PLCC-2 | Màu tuỳ chọn |
+| R1, R2 | 2 | Điện trở 100 Ω | 0805 | Công suất ≥ 1/8 W |
 
 ## Đấu nối & cấp nguồn
 
@@ -99,15 +101,15 @@ Ví dụ với LED trắng (V<sub>f</sub> ≈ 3.0 V):
 
 ## Mở dự án
 
-Yêu cầu **KiCad 10** trở lên (file đã lưu ở định dạng KiCad 10, các bản cũ hơn không mở được).
+Cần **KiCad 10** trở lên. Symbol, footprint và model 3D đã nằm sẵn trong thư mục `libs/`, mở dự án là dùng được ngay.
 
 ```bash
 git clone https://github.com/Shuzukochan/Avitech-Led.git
 ```
 
-Mở `Avitech-Led.kicad_pro` bằng **File → Open Project…** — symbol, footprint và model 3D tự load từ `libs/`, không cần cấu hình đường dẫn.
+Mở `Avitech-Led.kicad_pro` bằng **File → Open Project…**.
 
-**Xuất file sản xuất (Gerber + drill)** bằng dòng lệnh:
+**Xuất file đặt mạch (Gerber + file khoan):**
 
 ```bash
 kicad-cli pcb export gerbers -o gerber/ Avitech-Led.kicad_pcb
