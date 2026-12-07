@@ -139,4 +139,4 @@ Avitech-Led/
 
 ## Giấy phép
 
-Phát hành theo [CERN Open Hardware Licence v2 – Permissive](LICENSE).
+Phát hành theo [CERN Open Hardware Licence v2 – Permissive](LICENSE) · © 2026 Shuzukochan
