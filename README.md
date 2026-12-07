@@ -126,8 +126,13 @@ Avitech-Led/
 ├── sym-lib-table               # Bảng thư viện symbol (cục bộ)
 ├── fp-lib-table                # Bảng thư viện footprint (cục bộ)
 ├── docs/                       # Ảnh render 3D, sơ đồ nguyên lý
+├── LICENSE
 └── libs/
     ├── Avitech-Led.kicad_sym   # Symbol
     ├── Avitech-Led.pretty/     # Footprint: LED 2835, R 0805, test pad, lỗ M3
     └── 3dmodels/               # Model 3D (.step / .stp)
 ```
+
+## Giấy phép
+
+Phát hành theo [CERN Open Hardware Licence v2 – Permissive](LICENSE).
