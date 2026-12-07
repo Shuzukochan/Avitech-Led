@@ -1,6 +1,10 @@
 <h1 align="center">Avitech LED</h1>
 
 <p align="center">
+  <b>Tiếng Việt</b> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   Thanh LED chiếu sáng / báo hiệu nhỏ gọn dùng 2 LED SMD 2835 — thiết kế bằng <b>KiCad</b>, thư viện đóng gói sẵn trong dự án.
 </p>
 
